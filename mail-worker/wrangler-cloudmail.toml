@@ -1,0 +1,38 @@
+name = "cloudmail"
+main = "src/index.js"
+compatibility_date = "2025-06-04"
+keep_vars = true
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "db"
+database_name = "cloudmail"
+database_id = "dae16d84-c7fc-489a-b9fe-7e230171a299"
+
+[[kv_namespaces]]
+binding = "kv"
+id = "cfacf8f362ef45608cb421e59fadc5fa"
+
+[[send_email]]
+name = "forward"
+
+[ai]
+binding = "ai"
+
+[assets]
+binding = "assets"
+directory = "./dist"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+admin = "leo@xvuvx.com"
+domain = ["xvuvx.com", "redmi.edu.kg", "liumouren.dpdns.org", "liumouren.us.ci", "monkey.kdns.fr"]
+
+[build]
+command = "node -e \"require('child_process').execSync('pnpm --dir ../mail-vue install && pnpm --dir ../mail-vue run build', { stdio: 'inherit' })\""
